@@ -1217,11 +1217,11 @@ export default function Library() {
             </div>
             <div className="library__insights-stat">
               <span className="library__insights-value">{numberFormatter.format(libraryInsights.favorites)}</span>
-              <span className="library__insights-label">{t("sidebar:favorites")}</span>
+              <span className="library__insights-label">{t("app_shell:favorites")}</span>
             </div>
             <div className="library__insights-stat">
               <span className="library__insights-value">{numberFormatter.format(libraryInsights.played)}</span>
-              <span className="library__insights-label">{t("sidebar:recently_played")}</span>
+              <span className="library__insights-label">{t("app_shell:recently_played")}</span>
             </div>
           </div>
         </section>

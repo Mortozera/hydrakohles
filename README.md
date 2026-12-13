@@ -1,95 +1,58 @@
 <div align="center">
 
-[<img src="resources/icon.png" width="144"/>](https://hydralauncher.gg)
-
-  <h1 align="center">Hydra Launcher</h1>
+  <h1 align="center">Kohles Launcher</h1>
 
   <p align="center">
-    <strong>Hydra Launcher is a gaming platform created to be the single tool that you need in order to manage your gaming library, from PC games to the classics.</strong>
+    <strong>Uma central de jogos para PC e consoles clássicos, baseada no Hydra Launcher e evoluída no fork Kohles.</strong>
   </p>
 
-[![build](https://img.shields.io/github/actions/workflow/status/hydralauncher/hydra/build.yml?branch=main)](https://github.com/hydralauncher/hydra/actions/workflows/build.yml)
-[![release](https://img.shields.io/github/v/release/hydralauncher/hydra)](https://github.com/hydralauncher/hydra/releases)
-
-![Hydra Launcher Home Page](docs/screenshot.png)
+  <p>
+    <a href="https://github.com/Mortozera/hydrakohles/actions">Builds e testes</a>
+    ·
+    <a href="https://github.com/Mortozera/hydrakohles/releases">Versões</a>
+    ·
+    <a href="https://github.com/Mortozera/hydrakohles/issues">Problemas e sugestões</a>
+  </p>
 
 </div>
 
-## Download
+## Sobre o Kohles Launcher
 
-Get Hydra for Windows and Linux at [hydralauncher.gg](https://hydralauncher.gg). There are no official macOS builds for now.
+O Kohles Launcher é a evolução independente do Hydra Launcher neste repositório. A base original é preservada enquanto a identidade visual e os recursos próprios são desenvolvidos em etapas, com prioridade para estabilidade, compatibilidade e transparência sobre o que está realmente implementado.
 
-## Features
+## Recursos herdados da base Hydra
 
-### Library
+- Biblioteca de jogos com coleções, favoritos, pins e jogos personalizados.
+- Importação de bibliotecas Steam e Epic, quando as integrações estiverem configuradas.
+- Detecção de jogos instalados e acompanhamento de tempo de jogo.
+- Gerenciador de downloads com fila, pausa e retomada.
+- Biblioteca de clássicos e integração com emuladores compatíveis.
+- Conquistas Steam, Epic e RetroAchievements.
+- Recursos sociais, perfis, amigos e chat.
+- Sincronização de saves e recursos de nuvem conforme disponibilidade do serviço.
+- Big Picture, suporte a controles e temas personalizados.
+- No Linux, recursos de compatibilidade como Proton e ferramentas relacionadas.
 
-- Add games you own, or any executable as a custom game, and organize them with collections, favorites and pins
-- Import your Steam library, playtime and achievements by connecting your Steam account
-- Link your Epic Games account to import, install and launch your Epic library
-- Scan your drives for games that are already installed
-- Track playtime for everything you launch through Hydra
-- Customize covers, heroes, logos and icons, or pick artwork from SteamGridDB
-- Create desktop and Steam shortcuts for any game
+## Direção de desenvolvimento Kohles
 
-### Catalogue
+Os módulos próprios serão implementados gradualmente, sem apresentar protótipos como recursos concluídos:
 
-- Navigate through a rich catalogue with a powerful suggestion algorithm
-- Discover new games that you haven't played before
-- Read and write reviews, unlocked once you have played a game for a while
-- See ProtonDB ratings on Linux before you install
+1. **Kohles Identity** — identidade visual própria, mantendo a estrutura e a acessibilidade da interface.
+2. **Kohles Performance** — painel de monitoramento de CPU, GPU, memória, temperatura e FPS, exibindo somente métricas que o sistema operacional e o hardware realmente disponibilizarem.
+3. **Kohles Controller** — central de controles, perfis por jogo e configuração de mapeamentos suportados.
+4. **Kohles Library Pro** — filtros avançados, estatísticas, organização e detecção segura de entradas duplicadas.
+5. **Kohles Save Manager** — backups locais versionados, restauração e avisos de conflito antes de sobrescrever saves.
 
-### Downloads
+Cada módulo deverá ter integração real com os serviços da aplicação, estados vazios e de erro, e testes adequados. Nenhum dado de hardware, sincronização ou progresso será simulado.
 
-- Built-in download manager with a queue, pause and resume, seeding control and automatic extraction
-- Debrid service support for faster downloads
+## Desenvolvimento
 
-### Hydra Classics
+A aplicação desktop usa Rust e GPUI CE. A aplicação web fica em `web/` e usa React, TypeScript e Vite. O workspace Rust está na raiz.
 
-- Point Hydra at your ROM folders and get a matched library with covers, metadata and one-click play
-- Works with DuckStation, PCSX2, RPCS3, shadPS4, PPSSPP, Dolphin and RetroArch, and can find or install them for you
-- Recomps: install community recompiled classics that run natively on PC, then point Hydra to your ROM and play
+Consulte a documentação da base Hydra para os requisitos e instruções de compilação: [Building from source](https://hydralauncher.gg/docs/building-from-source).
 
-### Achievements
+## Créditos e licença
 
-- Unlock achievements with in-game notifications and a custom unlock sound
-- Steam and Epic achievements merged into a single list per game
-- RetroAchievements integration for classic games, plus trophy tracking in RPCS3 and shadPS4
+Este projeto é um fork do [Hydra Launcher](https://github.com/hydralauncher/hydra). Os créditos, avisos de terceiros e condições legais da base original permanecem válidos. Consulte [LICENSE](LICENSE) e [NOTICE](NOTICE) antes de redistribuir.
 
-### Hydra Cloud
-
-- Save your game progress in the cloud, with automatic sync and conflict resolution
-- Cloud saves for emulator games, memory cards included
-- Save your achievements on the cloud, then show and compare them with other users
-- Souvenirs: a screenshot saved at the moment an achievement unlocks
-- Animated profile pictures and banners
-
-### Social
-
-- Have a nice profile that shows what you are playing to your friends, with visibility controls
-- Add friends by friend code and chat with them without leaving the launcher
-- Capture screenshots with a hotkey or your gamepad, then share them on your profile
-- Climb the leaderboards for playtime, achievements, sessions and more
-
-### Everything else
-
-- Big Picture mode for controller-first play on the TV or a handheld
-- Decky Loader plugin for Steam Deck
-- Run Windows games on Linux through Proton and UMU, with per-game Proton versions, Wine prefixes, Winetricks, GameMode and MangoHud
-- [Custom themes](https://hydralauncher.gg/docs/custom-themes) with a built-in editor and a theme store
-- Available in more than 30 languages
-
-## Build from source and contributing
-
-Please refer to our documentation: [hydralauncher.gg/docs](https://hydralauncher.gg/docs/building-from-source)
-
-Hydra doesn't accept outside pull requests. Issues are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). To report a vulnerability, see [SECURITY.md](SECURITY.md).
-
-## Contributors
-
-<a href="https://github.com/hydralauncher/hydra/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=hydralauncher/hydra" />
-</a>
-
-## License
-
-Hydra is licensed under the [Apache License 2.0 with the Commons Clause](LICENSE): you may use, change and share Hydra, but you may not sell it. Versions published before this license change stay under the MIT License. Some bundled components keep their own licenses; [NOTICE](NOTICE) lists them.
+A licença atual do Hydra inclui a Commons Clause, que restringe a venda do software. A existência deste fork não remove essas condições nem as licenças de componentes incorporados.

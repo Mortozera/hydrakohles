@@ -1,0 +1,17 @@
+.kohles-mark {
+  display: block;
+  flex-shrink: 0;
+  color: #f4f5f7;
+  transition: filter 180ms ease, transform 180ms ease;
+
+  &--cloud {
+    color: #ffffff;
+    filter: drop-shadow(0 0 5px rgba(229, 154, 36, 0.55));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:hover {
+      transform: translateY(-1px);
+    }
+  }
+}

@@ -1135,6 +1135,16 @@ export default function Library() {
     previousListQueryKeyRef.current = listQueryKey;
     scrollToListStart();
   }, [listQueryKey, scrollToListStart]);
+
+  const libraryInsights = useMemo(() => {
+    const games = groupedLibrary;
+    return {
+      total: games.length,
+      favorites: games.filter((game) => game.favorite).length,
+      played: games.filter((game) => Boolean(game.lastTimePlayed)).length,
+    };
+  }, [groupedLibrary]);
+
   const showControls = hasGames || Boolean(userDetails);
   const hasNoFilteredGames = filteredLibrary.length === 0;
   const isHiddenCollectionSelected =
@@ -1192,6 +1202,30 @@ export default function Library() {
           )}
         </h1>
       </header>
+
+
+      {hasGames && !isLibraryLoading && (
+        <section className="library__insights" aria-label="Kohles Library Pro">
+          <div className="library__insights-heading">
+            <span className="library__insights-eyebrow">KOHLES</span>
+            <span className="library__insights-title">Library Pro</span>
+          </div>
+          <div className="library__insights-stats">
+            <div className="library__insights-stat">
+              <span className="library__insights-value">{numberFormatter.format(libraryInsights.total)}</span>
+              <span className="library__insights-label">{t("library")}</span>
+            </div>
+            <div className="library__insights-stat">
+              <span className="library__insights-value">{numberFormatter.format(libraryInsights.favorites)}</span>
+              <span className="library__insights-label">{t("sidebar:favorites")}</span>
+            </div>
+            <div className="library__insights-stat">
+              <span className="library__insights-value">{numberFormatter.format(libraryInsights.played)}</span>
+              <span className="library__insights-label">{t("sidebar:recently_played")}</span>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Marks where the toolbar sits in the flow, to tell when it's stuck. */}
       <div ref={toolbarSentinelRef} aria-hidden="true" />

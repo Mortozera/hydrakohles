@@ -15,7 +15,7 @@ import { AuthPage, HYDRA_DESKTOP_DOWNLOAD_URL } from "@shared";
 import { bridge } from "@renderer/platform";
 import { WindowManager } from "@renderer/platform/main/services/window-manager";
 
-import { HydraMark } from "../hydra-mark/hydra-mark";
+import { KohlesMark } from "../kohles-mark/kohles-mark";
 import { TitleBarSearch } from "./title-bar-search";
 import {
   SIDEBAR_RAIL_QUERY,
@@ -135,7 +135,7 @@ export function AppHeader({
           className="app-header__home"
           aria-label={t("home_link")}
         >
-          <HydraMark cloud={hasActiveSubscription} />
+          <KohlesMark cloud={hasActiveSubscription} />
         </Link>
       </div>
 

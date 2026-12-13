@@ -10,6 +10,7 @@ export function KohlesMark({ cloud = false, width = 24 }: KohlesMarkProps) {
   const height = Math.round(width * 1.08);
 
   return (
+    <span className="kohles-brand">
     <svg
       className={`kohles-mark${cloud ? " kohles-mark--cloud" : ""}`}
       width={width}
@@ -24,5 +25,7 @@ export function KohlesMark({ cloud = false, width = 24 }: KohlesMarkProps) {
       />
       <path d="M8 47h39v-5H8z" fill="#e59a24" />
     </svg>
+    <span className="kohles-brand__name">Kohles</span>
+    </span>
   );
 }
